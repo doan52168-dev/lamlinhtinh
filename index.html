@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trình đổi tiền tệ chuyên nghiệp</title>
+    <meta name="description" content="Trang web đổi tiền tệ chuyên nghiệp với tỷ giá thời gian thực, biểu đồ lịch sử và giao diện hiện đại." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">FX Convert</div>
+      <div class="header-actions">
+        <span class="tag">Tỷ giá thời gian thực</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="converter-card" aria-labelledby="card-title">
+        <h1 id="card-title" class="card-title">Bộ chuyển đổi theo quốc gia</h1>
+
+        <div class="form-row">
+          <label for="amount" class="label">Số tiền</label>
+          <input id="amount" class="input amount" type="text" inputmode="decimal" placeholder="Nhập số tiền" aria-describedby="amountHelp" />
+          <small id="amountHelp" class="help">Tự chèn dấu phẩy khi gõ (ví dụ 10,000.50)</small>
+        </div>
+
+        <div class="form-row grid-3">
+          <div class="grid-item">
+            <label for="fromCountryFilter" class="label">Quốc gia nguồn</label>
+            <input id="fromCountryFilter" class="input filter" type="text" placeholder="Nhập tên quốc gia…" aria-describedby="fromHelp" />
+            <small id="fromHelp" class="help">Gõ để lọc, hoặc chọn từ spinner bên dưới</small>
+            <select id="fromCountry" class="select" aria-label="Chọn quốc gia nguồn"></select>
+          </div>
+          <div class="grid-item center">
+            <button id="swapBtn" class="swap-btn" aria-label="Đổi chiều">
+              <span>⇄</span>
+            </button>
+          </div>
+          <div class="grid-item">
+            <label for="toCountryFilter" class="label">Quốc gia đích</label>
+            <input id="toCountryFilter" class="input filter" type="text" placeholder="Nhập tên quốc gia…" aria-describedby="toHelp" />
+            <small id="toHelp" class="help">Gõ để lọc, hoặc chọn từ spinner bên dưới</small>
+            <select id="toCountry" class="select" aria-label="Chọn quốc gia đích"></select>
+          </div>
+        </div>
+
+        <div class="result-panel" aria-live="polite" aria-atomic="true">
+          <div class="result-main" id="resultMain">—</div>
+          <div class="rate-info" id="rateInfo">Đang tải dữ liệu quốc gia và tỷ giá…</div>
+        </div>
+
+        <canvas id="rateChart" class="chart" width="900" height="260" aria-label="Biểu đồ tỷ giá 30 ngày" role="img"></canvas>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>© FX Convert · Dữ liệu từ exchangerate.host & restcountries.com</span>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
